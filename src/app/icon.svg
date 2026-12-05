@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#0A0A0A" />
+  <rect x="4" y="4" width="56" height="56" stroke="#F4F4F2" stroke-opacity="0.24" stroke-width="1" />
+  <path d="M16 16H22M16 16V22" stroke="#F4F4F2" stroke-opacity="0.5" stroke-width="1" />
+  <path d="M48 48H42M48 48V42" stroke="#F4F4F2" stroke-opacity="0.5" stroke-width="1" />
+  <text
+    x="32"
+    y="38"
+    text-anchor="middle"
+    fill="#F4F4F2"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="20"
+    font-weight="300"
+    letter-spacing="2"
+  >
+    YG
+  </text>
+</svg>

@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 背景与表面 */
+  --bg-canvas: #0A0A0A;          /* 主画布：哑光深黑（非刺眼纯黑 #000000） */
+  --bg-surface: #121212;         /* 次级表面：代码块、架构图底板、展开态面板 */
+  --bg-surface-hover: #181818;   /* 列表行/交互块微弱悬停态 */
+
+  /* 文字层级 */
+  --text-primary: #F4F4F2;       /* 主标题、署名、高亮交互项（微暖柔白，防眩光） */
+  --text-secondary: #9A9A9E;     /* 正文叙事、项目摘要（柔和灰） */
+  --text-muted: #66666B;         /* 序号、元信息、全大写副标、脚注 */
+
+  /* 线条与分割 */
+  --border-subtle: rgba(255, 255, 255, 0.08);  /* 常规 1px 极细分割线 */
+  --border-hover: rgba(255, 255, 255, 0.22);   /* 悬停/聚焦态边框 */
+  --border-strong: rgba(255, 255, 255, 0.40);  /* 激活态下划线或反色边框 */
+
+  /* 语义与反馈（极克制使用） */
+  --accent-invert-bg: #F4F4F2;   /* 主按钮反色底 */
+  --accent-invert-text: #0A0A0A; /* 主按钮反色字 */
+  --status-success: #D4D4D8;     /* 复制成功 Toast：高对比浅灰 */
+  --selection-bg: #F4F4F2;
+  --selection-text: #0A0A0A;
+
+  /* 字体栈 */
+  --font-sans-en: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans-zh: var(--font-inter), var(--font-noto-sc), "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans-zh);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-sans-en);
+  }
+
+  html[lang="zh-CN"] body {
+    font-family: var(--font-sans-zh);
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--border-strong);
+    outline-offset: 3px;
+  }
+}
