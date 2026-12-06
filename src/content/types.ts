@@ -36,12 +36,16 @@ export interface HeroContent {
 
 export interface ProjectSummary {
   index: string;
-  slug: "devflow-ai" | "deep-research-agent";
+  slug: "devflow-ai" | "deep-research-agent" | "vinyl-typewriter";
   title: string;
   subtitle: string;
   tagline: string;
   tags: string[];
   ctaLabel: string;
+  demoHost?: string;
+  demoCtaLabel?: string;
+  previewImage?: string;
+  previewImageAlt?: string;
   previewCaption: string;
 }
 

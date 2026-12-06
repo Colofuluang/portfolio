@@ -1,7 +1,7 @@
 "use client";
 
 interface ProjectPreviewSvgProps {
-  slug: "devflow-ai" | "deep-research-agent";
+  slug: "devflow-ai" | "deep-research-agent" | "vinyl-typewriter";
 }
 
 export function ProjectPreviewSvg({ slug }: ProjectPreviewSvgProps) {
@@ -108,6 +108,91 @@ export function ProjectPreviewSvg({ slug }: ProjectPreviewSvgProps) {
           <line x1="468" y1="166" x2="504" y2="196" />
           <line x1="468" y1="226" x2="504" y2="216" />
           <line x1="326" y1="248" x2="326" y2="286" strokeDasharray="2 2" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (slug === "vinyl-typewriter") {
+    return (
+      <svg
+        viewBox="0 0 640 400"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Vinyl Typewriter hot/cold audio-visual architecture schematic"
+        className="h-full w-full"
+      >
+        <rect width="640" height="400" fill="#121212" />
+
+        {/* Subtle Architectural Grid */}
+        <g stroke="#FFFFFF" strokeOpacity="0.04" strokeWidth="1">
+          <line x1="0" y1="80" x2="640" y2="80" />
+          <line x1="0" y1="160" x2="640" y2="160" />
+          <line x1="0" y1="240" x2="640" y2="240" />
+          <line x1="0" y1="320" x2="640" y2="320" />
+          <line x1="160" y1="0" x2="160" y2="400" />
+          <line x1="320" y1="0" x2="320" y2="400" />
+          <line x1="480" y1="0" x2="480" y2="400" />
+        </g>
+
+        <text x="28" y="34" fill="#66666B" fontSize="10" fontFamily="var(--font-mono), monospace" letterSpacing="1.8">
+          VINYL TYPEWRITER / HOT-COLD AUDIO-VISUAL SPLIT
+        </text>
+
+        {/* Left Concentric Monochrome Vinyl Disc */}
+        <g transform="translate(154, 212)">
+          <circle r="108" fill="#0B0B0B" stroke="#F4F4F2" strokeOpacity="0.45" strokeWidth="1.2" />
+          <circle r="92" stroke="#FFFFFF" strokeOpacity="0.1" strokeWidth="1" />
+          <circle r="76" stroke="#FFFFFF" strokeOpacity="0.09" strokeWidth="1" />
+          <circle r="60" stroke="#FFFFFF" strokeOpacity="0.11" strokeWidth="1" />
+          <circle r="44" stroke="#F4F4F2" strokeOpacity="0.28" strokeWidth="1" />
+          <circle r="30" fill="#181818" stroke="#F4F4F2" strokeOpacity="0.45" strokeWidth="1" />
+          <circle r="5" fill="#0A0A0A" stroke="#F4F4F2" strokeOpacity="0.7" strokeWidth="1" />
+          {/* Tonearm Line */}
+          <line x1="78" y1="-96" x2="46" y2="14" stroke="#F4F4F2" strokeOpacity="0.55" strokeWidth="1.2" />
+          <circle cx="78" cy="-96" r="6" fill="#161616" stroke="#F4F4F2" strokeOpacity="0.5" />
+        </g>
+        <text x="72" y="352" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace" letterSpacing="1.2">
+          WRITING × 3D PIANO ROOM
+        </text>
+
+        {/* Right Top: Client Hot Path */}
+        <rect x="312" y="76" width="300" height="122" fill="#161616" stroke="#F4F4F2" strokeOpacity="0.45" />
+        <text x="328" y="102" fill="#9A9A9E" fontSize="9" fontFamily="var(--font-mono), monospace" letterSpacing="1.2">
+          CLIENT HOT PATH · 0 TOKEN · 0MS
+        </text>
+        <text x="328" y="128" fill="#F4F4F2" fontSize="11.5" fontFamily="var(--font-mono), monospace">
+          Web Audio · Three.js · MIDI
+        </text>
+        <line x1="328" y1="142" x2="594" y2="142" stroke="#FFFFFF" strokeOpacity="0.1" />
+        <text x="328" y="164" fill="#9A9A9E" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          FNV-1a + Mulberry32 · ±220ms Flow
+        </text>
+        <text x="328" y="182" fill="#66666B" fontSize="9" fontFamily="var(--font-mono), monospace">
+          Local .mid &lt;=1MB · Zero Upload
+        </text>
+
+        {/* Right Bottom: Server AI Cold Path */}
+        <rect x="312" y="226" width="300" height="122" fill="#0E0E0E" stroke="#FFFFFF" strokeOpacity="0.22" strokeDasharray="3 3" />
+        <text x="328" y="252" fill="#66666B" fontSize="9" fontFamily="var(--font-mono), monospace" letterSpacing="1.2">
+          SERVER AI COLD PATH · ON DEMAND
+        </text>
+        <text x="328" y="278" fill="#F4F4F2" fontSize="11.5" fontFamily="var(--font-mono), monospace">
+          DeepSeek + Optional Tavily
+        </text>
+        <line x1="328" y1="292" x2="594" y2="292" stroke="#FFFFFF" strokeOpacity="0.1" />
+        <text x="328" y="314" fill="#9A9A9E" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          10/day/IP · 18s Timeout · XML Guard
+        </text>
+        <text x="328" y="332" fill="#66666B" fontSize="9" fontFamily="var(--font-mono), monospace">
+          Whitelist Check · Fallback Adagio
+        </text>
+
+        {/* Connectors */}
+        <g stroke="#F4F4F2" strokeOpacity="0.35" strokeWidth="1">
+          <line x1="262" y1="168" x2="312" y2="138" />
+          <line x1="262" y1="256" x2="312" y2="286" strokeDasharray="2 2" />
         </g>
       </svg>
     );

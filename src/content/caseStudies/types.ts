@@ -1,6 +1,9 @@
 import type { Locale } from "../types";
 
-export type CaseStudySlug = "devflow-ai" | "deep-research-agent";
+export type CaseStudySlug =
+  | "devflow-ai"
+  | "deep-research-agent"
+  | "vinyl-typewriter";
 
 export interface CaseStudyTradeoff {
   index: string;
@@ -34,6 +37,8 @@ export interface CaseStudyLocaleData {
     stack: string;
     repoLabel: string;
     repoPath: string;
+    demoLabel?: string;
+    demoHost?: string;
   };
   sections: {
     context: {
@@ -59,6 +64,11 @@ export interface CaseStudyLocaleData {
     solution: {
       number: string;
       heading: string;
+      demoImage?: {
+        src: string;
+        alt: string;
+        caption: string;
+      };
       highlightsTitle: string;
       highlights: string[];
       boundariesTitle: string;

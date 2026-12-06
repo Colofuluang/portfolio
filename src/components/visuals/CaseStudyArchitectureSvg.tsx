@@ -224,6 +224,183 @@ export function CaseStudyArchitectureSvg({
     );
   }
 
+  if (slug === "vinyl-typewriter") {
+    return (
+      <svg
+        viewBox="0 0 1120 500"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label={
+          isZh
+            ? "Vinyl Typewriter 纯前端热路径与服务端 AI 冷路径分层架构图"
+            : "Vinyl Typewriter client hot path and server AI cold path layered architecture diagram"
+        }
+        className="h-auto w-full"
+      >
+        <rect width="1120" height="500" fill="#121212" />
+
+        {/* Architectural Background Hairlines */}
+        <g stroke="#FFFFFF" strokeOpacity="0.035" strokeWidth="1">
+          <line x1="0" y1="100" x2="1120" y2="100" />
+          <line x1="0" y1="200" x2="1120" y2="200" />
+          <line x1="0" y1="300" x2="1120" y2="300" />
+          <line x1="0" y1="400" x2="1120" y2="400" />
+          <line x1="224" y1="0" x2="224" y2="500" />
+          <line x1="448" y1="0" x2="448" y2="500" />
+          <line x1="672" y1="0" x2="672" y2="500" />
+          <line x1="896" y1="0" x2="896" y2="500" />
+        </g>
+
+        {/* Top Header */}
+        <text x="28" y="34" fill="#66666B" fontSize="10.5" fontFamily="var(--font-mono), monospace" letterSpacing="1.6">
+          {isZh
+            ? "VINYL TYPEWRITER · 纯前端零延迟热路径 × 服务端按需 AI 冷路径（网安与版权护栏）"
+            : "VINYL TYPEWRITER · CLIENT HOT PATH (0 TOKEN) × SERVER AI COLD PATH (GUARDED)"}
+        </text>
+
+        {/* Upper Lane: Pure Frontend Hot Path */}
+        <rect x="28" y="56" width="1064" height="194" fill="#0E0E0E" stroke="#F4F4F2" strokeOpacity="0.34" />
+        <text x="48" y="84" fill="#F4F4F2" fontSize="10.5" fontFamily="var(--font-mono), monospace" letterSpacing="1.2">
+          {isZh
+            ? "HOT PATH · 纯前端热路径（0 Token · 0ms 网络延迟 · 文件零上传本地闭环）"
+            : "HOT PATH · PURE CLIENT ENGINE (0 TOKEN · 0MS LATENCY · ZERO FILE UPLOAD)"}
+        </text>
+
+        {/* Hot Node 1: Writing-to-Vinyl */}
+        <rect x="48" y="102" width="318" height="128" fill="#161616" stroke="#FFFFFF" strokeOpacity="0.22" />
+        <text x="66" y="128" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "模式 A · 写字压黑胶" : "MODE A · VINYL TYPEWRITER"}
+        </text>
+        <text x="66" y="152" fill="#F4F4F2" fontSize="12" fontFamily="var(--font-mono), monospace">
+          IME + Web Audio + Canvas
+        </text>
+        <text x="66" y="176" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "五声音阶 / 底鼓 / 搓盘 · DynamicsCompressor" : "Pentatonic / Kick / Scratch · Anti-Clip"}
+        </text>
+        <text x="66" y="198" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "FNV-1a + Mulberry32 确定性 Lo-Fi 和弦" : "FNV-1a + Mulberry32 Deterministic Lo-Fi"}
+        </text>
+        <text x="66" y="218" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "3 套复古主题 · html-to-image 2x 导出" : "3 Vintage Themes · 2x Poster Export"}
+        </text>
+
+        {/* Hot Node 2: 3D Night-Valley Piano Room */}
+        <rect x="398" y="102" width="326" height="128" fill="#161616" stroke="#FFFFFF" strokeOpacity="0.22" />
+        <text x="416" y="128" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "模式 B · 3D 夜谷琴房" : "MODE B · 3D PIANO ROOM"}
+        </text>
+        <text x="416" y="152" fill="#F4F4F2" fontSize="12" fontFamily="var(--font-mono), monospace">
+          Three.js (next/dynamic Lazy)
+        </text>
+        <text x="416" y="176" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "物理键位与音高解耦 · 十二平均律 + 左手和弦" : "Key-Pitch Decoupled · 12-TET + Chords"}
+        </text>
+        <text x="416" y="198" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "±220ms 宽松窗口 · 漏拍 0.45 轻柔代奏" : "±220ms Window · 0.45 Auto-Assist"}
+        </text>
+        <text x="416" y="218" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "零门槛不断流音乐心流体验" : "Zero-Friction Continuous Musical Flow"}
+        </text>
+
+        {/* Hot Node 3: Local Binary MIDI & Notation Parser */}
+        <rect x="756" y="102" width="316" height="128" fill="#141414" stroke="#F4F4F2" strokeOpacity="0.38" />
+        <text x="774" y="128" fill="#9A9A9E" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "本地曲谱安全解析（零上传）" : "LOCAL PARSER (ZERO UPLOAD)"}
+        </text>
+        <text x="774" y="152" fill="#F4F4F2" fontSize="12" fontFamily="var(--font-mono), monospace">
+          Binary .mid &amp; Free Notation
+        </text>
+        <text x="774" y="176" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "文件大小限制 <= 1 MB · 校验 MThd 魔数" : "Size <= 1 MB · MThd Magic Validation"}
+        </text>
+        <text x="774" y="198" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "VLQ 边界保护 · 规避版权存储风险" : "VLQ Bounds Guard · Zero Copyright Risk"}
+        </text>
+        <text x="774" y="218" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "纯浏览器解析直驱琴房引擎" : "Drives Piano Engine Directly in Browser"}
+        </text>
+
+        {/* Lower Lane: Server AI Cold Path */}
+        <rect x="28" y="286" width="1064" height="186" fill="#0E0E0E" stroke="#FFFFFF" strokeOpacity="0.2" strokeDasharray="4 3" />
+        <text x="48" y="314" fill="#9A9A9E" fontSize="10.5" fontFamily="var(--font-mono), monospace" letterSpacing="1.2">
+          {isZh
+            ? "COLD PATH · 服务端 AI 冷路径（仅点击「压制黑胶」或「AI 搜谱/编曲」时按需触发）"
+            : "COLD PATH · ON-DEMAND SERVER AI (TRIGGERED ONLY ON PRESS VINYL / AI SCORE)"}
+        </text>
+
+        {/* Cold Node 1: Security & Rate Limit Gate */}
+        <rect x="48" y="332" width="236" height="120" fill="#141414" stroke="#FFFFFF" strokeOpacity="0.24" />
+        <text x="64" y="358" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "01 / 限流与超时护栏" : "01 / EDGE GUARD"}
+        </text>
+        <text x="64" y="382" fill="#F4F4F2" fontSize="11.5" fontFamily="var(--font-mono), monospace">
+          Rate Limit + 18s Cap
+        </text>
+        <text x="64" y="406" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "单 IP 每日 10 次限流" : "10 req / day / IP Limit"}
+        </text>
+        <text x="64" y="428" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          /api/press-vinyl · /compose-score
+        </text>
+
+        {/* Cold Node 2: Prompt Injection Isolation */}
+        <rect x="316" y="332" width="236" height="120" fill="#141414" stroke="#FFFFFF" strokeOpacity="0.24" />
+        <text x="332" y="358" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "02 / 注入隔离" : "02 / SANITIZE"}
+        </text>
+        <text x="332" y="382" fill="#F4F4F2" fontSize="11.5" fontFamily="var(--font-mono), monospace">
+          XML Tag Isolation
+        </text>
+        <text x="332" y="406" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "清洗截断用户输入与检索摘要" : "Sanitize User & Web Snippets"}
+        </text>
+        <text x="332" y="428" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "防御直接与间接 Prompt 注入" : "Direct & Indirect Injection Guard"}
+        </text>
+
+        {/* Cold Node 3: DeepSeek + Optional Tavily */}
+        <rect x="584" y="332" width="236" height="120" fill="#181818" stroke="#F4F4F2" strokeOpacity="0.45" />
+        <text x="600" y="358" fill="#9A9A9E" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "03 / 语义推理与搜谱" : "03 / MODEL & SEARCH"}
+        </text>
+        <text x="600" y="382" fill="#F4F4F2" fontSize="11.5" fontFamily="var(--font-mono), monospace">
+          DeepSeek + Tavily
+        </text>
+        <text x="600" y="406" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "可选联网搜谱 / 情绪压盘编曲" : "Optional Web Search / Composing"}
+        </text>
+        <text x="600" y="428" fill="#66666B" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "超时或异常自动触发降级" : "Auto-Degrade on Timeout/Error"}
+        </text>
+
+        {/* Cold Node 4: Whitelist Validation & Honest Tag */}
+        <rect x="852" y="332" width="220" height="120" fill="#1A1A1A" stroke="#F4F4F2" strokeOpacity="0.52" />
+        <text x="868" y="358" fill="#9A9A9E" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "04 / 白名单与来源标识" : "04 / VERIFY & TAG"}
+        </text>
+        <text x="868" y="382" fill="#F4F4F2" fontSize="11.5" fontFamily="var(--font-mono), monospace">
+          Whitelist + Provenance
+        </text>
+        <text x="868" y="406" fill="#9A9A9E" fontSize="10" fontFamily="var(--font-mono), monospace">
+          {isZh ? "JSON / MIDI 音域 / 复古色校验" : "JSON / MIDI / Palette Whitelist"}
+        </text>
+        <text x="868" y="428" fill="#F4F4F2" fontSize="9.5" fontFamily="var(--font-mono), monospace">
+          {isZh ? "已联网搜谱 / AI 编曲 / 兜底慢板" : "Web Search / AI / Fallback Adagio"}
+        </text>
+
+        {/* Connectors */}
+        <g stroke="#F4F4F2" strokeOpacity="0.4" strokeWidth="1.2">
+          <line x1="284" y1="392" x2="316" y2="392" />
+          <line x1="552" y1="392" x2="584" y2="392" />
+          <line x1="820" y1="392" x2="852" y2="392" />
+          <line x1="166" y1="250" x2="166" y2="286" strokeDasharray="3 3" />
+          <line x1="962" y1="286" x2="962" y2="250" strokeDasharray="3 3" />
+        </g>
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 1120 500"

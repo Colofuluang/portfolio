@@ -60,7 +60,7 @@ export default function OpenGraphImage() {
               maxWidth: 880,
             }}
           >
-            DevFlow AI · Deep Research Agent · PACT Graph Contrastive Research
+            DevFlow AI · Deep Research Agent · Vinyl Typewriter · PACT Research
           </div>
         </div>
 

@@ -78,6 +78,28 @@ export const enContent: PortfolioContent = {
         ctaLabel: "Read Case Study →",
         previewCaption: "SCHEMATIC 02 — RESUMABLE RESEARCH STATE GRAPH",
       },
+      {
+        index: "03",
+        slug: "vinyl-typewriter",
+        title: "Vinyl Typewriter",
+        subtitle: "Dual-Mode AI Audio-Visual Web App · Live Demo",
+        tagline:
+          "Pairs a tactile vinyl-pressing typewriter with a 3D night-valley piano room, separating zero-latency client synthesis from on-demand server AI with production security guardrails.",
+        tags: [
+          "Next.js",
+          "Web Audio API",
+          "Three.js",
+          "DeepSeek",
+          "Tavily",
+          "Canvas",
+        ],
+        ctaLabel: "Read Case Study →",
+        demoHost: "vinyl-typewriter.netlify.app",
+        demoCtaLabel: "Live Demo ↗",
+        previewImage: "/photos/vinyl-typewriter-demo.webp",
+        previewImageAlt: "Vinyl Typewriter 3D night-valley piano room live demo screenshot",
+        previewCaption: "LIVE DEMO — 3D NIGHT-VALLEY PIANO ROOM",
+      },
     ],
   },
   researchSection: {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { CaseStudyArchitectureSvg } from "@/components/visuals/CaseStudyArchitectureSvg";
@@ -16,22 +17,22 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
   const { locale, content } = useLanguage();
   const isZh = locale === "zh";
   const data = caseStudies[slug][locale];
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxMode, setLightboxMode] = useState<"architecture" | "demo" | null>(null);
 
   useEffect(() => {
     document.title = `${data.pageTitle} | Yangyang Gao`;
   }, [data.pageTitle]);
 
   useEffect(() => {
-    if (!lightboxOpen) return;
+    if (!lightboxMode) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setLightboxOpen(false);
+        setLightboxMode(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxOpen]);
+  }, [lightboxMode]);
 
   const repoHref = `https://github.com${data.meta.repoPath}`;
   const repoDisplay = `github.com${data.meta.repoPath}`;
@@ -109,16 +110,28 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
               </dd>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2.5">
               <dt className="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--text-muted)]">
-                {data.meta.repoLabel}
+                {data.meta.demoHost && data.meta.demoLabel
+                  ? `${data.meta.demoLabel} / ${data.meta.repoLabel}`
+                  : data.meta.repoLabel}
               </dt>
-              <dd>
+              <dd className="flex flex-col items-start gap-2">
+                {data.meta.demoHost ? (
+                  <a
+                    href={`https://${data.meta.demoHost}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border-b border-[var(--border-hover)] pb-0.5 font-mono text-xs text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--text-primary)]"
+                  >
+                    {data.meta.demoHost} ↗
+                  </a>
+                ) : null}
                 <a
                   href={repoHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border-b border-[var(--border-hover)] pb-0.5 font-mono text-xs text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--text-primary)]"
+                  className="border-b border-[var(--border-hover)] pb-0.5 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-200 hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                 >
                   {repoDisplay} ↗
                 </a>
@@ -209,7 +222,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
           <figure className="mx-auto max-w-[1040px] space-y-4">
             <button
               type="button"
-              onClick={() => setLightboxOpen(true)}
+              onClick={() => setLightboxMode("architecture")}
               aria-label={
                 isZh ? "点击放大查看系统架构图" : "Click to enlarge architecture diagram"
               }
@@ -340,9 +353,9 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
-          className="mx-auto max-w-[68ch] space-y-8"
+          className="space-y-12"
         >
-          <div className="space-y-2">
+          <div className="mx-auto max-w-[68ch] space-y-2">
             <p className="font-mono text-xs tracking-[0.14em] text-[var(--text-muted)]">
               {data.sections.solution.number}
             </p>
@@ -351,7 +364,30 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
             </h2>
           </div>
 
-          <div className="space-y-10">
+          {data.sections.solution.demoImage ? (
+            <figure className="mx-auto max-w-[1040px] space-y-4">
+              <button
+                type="button"
+                onClick={() => setLightboxMode("demo")}
+                aria-label={data.sections.solution.demoImage.caption}
+                className="group relative block aspect-[1800/888] w-full cursor-zoom-in overflow-hidden rounded-none border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-left transition-colors duration-200 hover:border-[var(--border-hover)]"
+              >
+                <Image
+                  src={data.sections.solution.demoImage.src}
+                  alt={data.sections.solution.demoImage.alt}
+                  fill
+                  sizes="(max-width: 1040px) 100vw, 1040px"
+                  className="rounded-none object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                />
+              </button>
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--text-muted)]">
+                <figcaption>{data.sections.solution.demoImage.caption}</figcaption>
+                <span>{isZh ? "点击实机图放大" : "Click screenshot to zoom"}</span>
+              </div>
+            </figure>
+          ) : null}
+
+          <div className="mx-auto max-w-[68ch] space-y-10">
             <div className="space-y-4">
               <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-primary)]">
                 {data.sections.solution.highlightsTitle}
@@ -477,18 +513,22 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
         </a>
       </footer>
 
-      {/* Minimal Monochrome Lightbox for Architecture Diagram */}
+      {/* Minimal Monochrome Lightbox for Architecture Diagram & Live Demo Screenshot */}
       <AnimatePresence>
-        {lightboxOpen ? (
+        {lightboxMode ? (
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={data.sections.architecture.figureCaption}
+            aria-label={
+              lightboxMode === "demo" && data.sections.solution.demoImage
+                ? data.sections.solution.demoImage.caption
+                : data.sections.architecture.figureCaption
+            }
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-            onClick={() => setLightboxOpen(false)}
+            onClick={() => setLightboxMode(null)}
             className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/90 p-6 md:p-12"
           >
             <div
@@ -496,16 +536,32 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
               className="w-full max-w-[1200px] cursor-default space-y-4 border border-[var(--border-hover)] bg-[var(--bg-surface)] p-4 md:p-8"
             >
               <div className="flex items-center justify-between font-mono text-xs text-[var(--text-muted)]">
-                <span>{data.sections.architecture.figureCaption}</span>
+                <span>
+                  {lightboxMode === "demo" && data.sections.solution.demoImage
+                    ? data.sections.solution.demoImage.caption
+                    : data.sections.architecture.figureCaption}
+                </span>
                 <button
                   type="button"
-                  onClick={() => setLightboxOpen(false)}
+                  onClick={() => setLightboxMode(null)}
                   className="rounded-[2px] border border-[var(--border-hover)] px-3 py-1 text-[var(--text-primary)] transition-colors duration-200 hover:bg-[var(--accent-invert-bg)] hover:text-[var(--accent-invert-text)]"
                 >
                   ESC
                 </button>
               </div>
-              <CaseStudyArchitectureSvg slug={slug} locale={locale} />
+              {lightboxMode === "demo" && data.sections.solution.demoImage ? (
+                <div className="relative aspect-[1800/888] max-h-[78vh] w-full overflow-hidden bg-[#0A0A0A]">
+                  <Image
+                    src={data.sections.solution.demoImage.src}
+                    alt={data.sections.solution.demoImage.alt}
+                    fill
+                    sizes="94vw"
+                    className="object-contain"
+                  />
+                </div>
+              ) : (
+                <CaseStudyArchitectureSvg slug={slug} locale={locale} />
+              )}
             </div>
           </motion.div>
         ) : null}

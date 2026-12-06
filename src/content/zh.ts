@@ -77,6 +77,28 @@ export const zhContent: PortfolioContent = {
         ctaLabel: "阅读案例 →",
         previewCaption: "SCHEMATIC 02 — RESUMABLE RESEARCH STATE GRAPH",
       },
+      {
+        index: "03",
+        slug: "vinyl-typewriter",
+        title: "Vinyl Typewriter",
+        subtitle: "情绪黑胶打字机 · 双模式 AI 视听交互应用",
+        tagline:
+          "融合「写字压黑胶」与「3D 夜谷琴房」的极简桌面视听产品，以纯前端零延迟热路径叠加服务端按需 AI 冷路径，在零卡顿手感、可控 Token 成本与上线级网安护栏之间达成平衡。",
+        tags: [
+          "Next.js",
+          "Web Audio API",
+          "Three.js",
+          "DeepSeek",
+          "Tavily",
+          "Canvas",
+        ],
+        ctaLabel: "阅读案例 →",
+        demoHost: "vinyl-typewriter.netlify.app",
+        demoCtaLabel: "在线体验 ↗",
+        previewImage: "/photos/vinyl-typewriter-demo.webp",
+        previewImageAlt: "Vinyl Typewriter 3D 夜谷琴房实机演示截图",
+        previewCaption: "LIVE DEMO — 3D NIGHT-VALLEY PIANO ROOM",
+      },
     ],
   },
   researchSection: {
